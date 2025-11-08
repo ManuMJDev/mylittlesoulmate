@@ -1,2 +1,220 @@
-[gd_scene format=3]
-[node name="Home" type="Node"]
+[gd_scene load_steps=11 format=3 uid="uid://bmtkue7swoqiq"]
+
+[ext_resource type="Texture2D" uid="uid://b5p7vogdtf8d2" path="res://assets/models/Horus_sin_fondo.png" id="1_ionhu"]
+[ext_resource type="Texture2D" uid="uid://bcawungt6y78d" path="res://assets/textures/ChatGPT Image 8 nov 2025, 04_42_09.png" id="1_wme24"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_01glu"]
+bg_color = Color(0, 0.6964128, 0.6119042, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ionhu"]
+bg_color = Color(0.9148921, 0.45365828, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wme24"]
+bg_color = Color(0.40878677, 0.57635367, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7fir5"]
+bg_color = Color(1, 0.78431374, 0.8666667, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.6862745, 0.8, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q8k43"]
+bg_color = Color(0.8862745, 0.58431375, 0.6901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhh6x"]
+bg_color = Color(1, 0.8392157, 0.9098039, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dsbsq"]
+bg_color = Color(1, 0.78431374, 0.8666667, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.6862745, 0.8, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y282l"]
+bg_color = Color(1, 0.78431374, 0.8666667, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.6862745, 0.8, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Home" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -165.0
+offset_top = -358.0
+offset_right = 219.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_wme24")
+stretch_mode = 5
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="RootVBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopBar" type="HBoxContainer" parent="RootMargin/RootVBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="ProfileCard" type="Panel" parent="RootMargin/RootVBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="RootMargin/RootVBox/TopBar/ProfileCard"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Perfil"
+
+[node name="CurrencyCard" type="Panel" parent="RootMargin/RootVBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="RootMargin/RootVBox/TopBar/CurrencyCard"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Monedas: 0"
+
+[node name="MidArea" type="HBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Leftinfo" type="VBoxContainer" parent="RootMargin/RootVBox/MidArea"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Barsbox" type="VBoxContainer" parent="RootMargin/RootVBox/MidArea/Leftinfo"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BarComida" type="ProgressBar" parent="RootMargin/RootVBox/MidArea/Leftinfo/Barsbox"]
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_01glu")
+value = 85.0
+
+[node name="BarSalud" type="ProgressBar" parent="RootMargin/RootVBox/MidArea/Leftinfo/Barsbox"]
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ionhu")
+value = 65.0
+
+[node name="BarEnergia" type="ProgressBar" parent="RootMargin/RootVBox/MidArea/Leftinfo/Barsbox"]
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_wme24")
+value = 30.0
+
+[node name="PetArea" type="VBoxContainer" parent="RootMargin/RootVBox/MidArea"]
+custom_minimum_size = Vector2(0, 420)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="PlayCenter" type="HBoxContainer" parent="RootMargin/RootVBox/MidArea/PetArea"]
+layout_mode = 2
+alignment = 1
+
+[node name="Arrowleft" type="Button" parent="RootMargin/RootVBox/MidArea/PetArea/PlayCenter"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7fir5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_q8k43")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qhh6x")
+text = "<"
+
+[node name="PlayButton" type="Button" parent="RootMargin/RootVBox/MidArea/PetArea/PlayCenter"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_dsbsq")
+text = "JUGAR
+"
+
+[node name="Arrowright" type="Button" parent="RootMargin/RootVBox/MidArea/PetArea/PlayCenter"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_y282l")
+text = ">"
+
+[node name="PetArrows" type="HBoxContainer" parent="RootMargin/RootVBox/MidArea/PetArea"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="RootMargin/RootVBox/MidArea/PetArea"]
+custom_minimum_size = Vector2(260, 260)
+layout_mode = 2
+
+[node name="Dogview" type="TextureRect" parent="RootMargin/RootVBox/MidArea/PetArea/CenterContainer"]
+layout_mode = 2
+texture = ExtResource("1_ionhu")
+stretch_mode = 5
+
+[node name="QuestSidebar" type="Panel" parent="RootMargin/RootVBox/MidArea"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="BottonNav" type="HBoxContainer" parent="RootMargin/RootVBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Button3" type="Button" parent="RootMargin/RootVBox/BottonNav"]
+layout_mode = 2
+text = "BtnCasa"
+
+[node name="Button2" type="Button" parent="RootMargin/RootVBox/BottonNav"]
+layout_mode = 2
+text = "BtnMenu"
+
+[node name="Button" type="Button" parent="RootMargin/RootVBox/BottonNav"]
+layout_mode = 2
+text = "BtnEvento"
